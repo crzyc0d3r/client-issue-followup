@@ -4,18 +4,7 @@ Match weekly client requests to a snapshot of GitHub issues, escalate uncertain 
 
 The runnable Python pipeline uses Jev through TypeSafe's choice API. A low-confidence result opens a TrueForge session using your configured Opus model. The final output is a local JSON checkpoint of proposed email and GitHub writes. There is no sender or GitHub writer in this project: review the checkpoint, approve individual payloads, and apply approved actions in your existing tools. An issue marked closed is reported as closed, without claiming the client has confirmed a resolution.
 
-```mermaid
-flowchart LR
-    A[Client request export] --> C[Jev choice API]
-    B[GitHub issue snapshot] --> C
-    C --> D{Confidence below threshold?}
-    D -->|Yes| E[TrueForge + configured Opus]
-    E -. optional execution environment .-> F[Daytona sandbox]
-    D -->|No| G[Validated final match]
-    E --> G
-    G --> H[Local approval checkpoint]
-    H --> I[Human reviews email and issue drafts]
-```
+![Client issue follow-up · Architecture and data flow](docs/architecture.svg)
 
 ## Run without service accounts
 
@@ -74,7 +63,7 @@ Supply the fictional `data/requests.json` and `data/issues.json` contents in the
 
 The agent-chat route provides draft text in the harness conversation. The CLI route provides the machine-readable, hashed approval checkpoint and deterministic uncertainty routing tested below. Both routes use the same request builder and response validator. This project contains no external action executor.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="621" height="929" viewBox="0 0 621 929" role="img" aria-labelledby="title description">
+  <title id="title">Client issue follow-up · Architecture and data flow</title>
+  <desc id="description">Client request export → Jev choice API. GitHub issue snapshot → Jev choice API. Jev choice API → Confidence below threshold?. Confidence below threshold? → TrueForge + configured Opus (Yes). TrueForge + configured Opus → Daytona sandbox (optional execution environment). Confidence below threshold? → Validated final match (No). TrueForge + configured Opus → Validated final match. Validated final match → Local approval checkpoint. Local approval checkpoint → Human reviews email and issue drafts.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="619" height="927" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M185.72,68.29 C200.93,80.14 218.24,93.64 234.25,106.11" class="edge-bg"/><path d="M185.72,68.29 C200.93,80.14 218.24,93.64 234.25,106.11" class="edge"/><polygon class="arrow" points="236.07,102.96 241.98,112.14 231.64,108.65"/></g>
+    <g class="gray"><path d="M390.99,68.29 C375.68,80.14 358.24,93.64 342.12,106.11" class="edge-bg"/><path d="M390.99,68.29 C375.68,80.14 358.24,93.64 342.12,106.11" class="edge"/><polygon class="arrow" points="344.68,108.69 334.33,112.15 340.26,102.99"/></g>
+    <g class="gray"><path d="M288,183.21 C288,193.27 288,204.55 288,215.51" class="edge-bg"/><path d="M288,183.21 C288,193.27 288,204.55 288,215.51" class="edge"/><polygon class="arrow" points="291.61,215.35 288,225.65 284.4,215.35"/></g>
+    <g class="green"><path d="M264.78,306.44 C251.58,327.72 234.9,354.61 220.65,377.59" class="edge-bg"/><path d="M264.78,306.44 C251.58,327.72 234.9,354.61 220.65,377.59" class="edge"/><polygon class="arrow" points="223.8,379.36 215.3,386.21 217.67,375.55"/></g>
+    <g class="violet"><path d="M150.9,466.41 C145.19,473.45 139.93,481.1 136,489 125.63,509.89 120.14,535.14 117.23,556.66" class="edge-bg"/><path d="M150.9,466.41 C145.19,473.45 139.93,481.1 136,489 125.63,509.89 120.14,535.14 117.23,556.66" class="edge dash"/><polygon class="arrow" points="120.85,556.79 116.09,566.61 113.68,555.96"/></g>
+    <g class="red"><path d="M308.62,306.42 C320.77,329.83 335.55,360.96 345,390 363.2,445.91 374.42,512.81 380.42,556.75" class="edge-bg"/><path d="M308.62,306.42 C320.77,329.83 335.55,360.96 345,390 363.2,445.91 374.42,512.81 380.42,556.75" class="edge"/><polygon class="arrow" points="383.97,556.14 381.74,566.82 376.82,557.08"/></g>
+    <g class="gray"><path d="M281.34,466.33 C292.64,472.98 303.52,480.53 313,489 334.5,508.22 352.07,535.22 364.59,558.22" class="edge-bg"/><path d="M281.34,466.33 C292.64,472.98 303.52,480.53 313,489 334.5,508.22 352.07,535.22 364.59,558.22" class="edge"/><polygon class="arrow" points="367.62,556.23 369.19,567.03 361.23,559.57"/></g>
+    <g class="gray"><path d="M386,639.29 C386,649.43 386,660.78 386,671.66" class="edge-bg"/><path d="M386,639.29 C386,649.43 386,660.78 386,671.66" class="edge"/><polygon class="arrow" points="389.61,671.32 386,681.62 382.4,671.32"/></g>
+    <g class="gray"><path d="M386,754.21 C386,764.27 386,775.55 386,786.51" class="edge-bg"/><path d="M386,754.21 C386,764.27 386,775.55 386,786.51" class="edge"/><polygon class="arrow" points="389.61,786.35 386,796.65 382.4,786.35"/></g>
+    <g class="ink"><rect class="node" x="13.5" y="0" width="259" height="68" rx="14"/><circle class="well" cx="44.5" cy="34" r="20"/><use xlink:href="#i-send" transform="translate(31.3,20.8) scale(.55)"/><text x="164" y="40" class="main">Client request export</text></g>
+    <g class="blue"><rect class="node" x="188" y="115" width="200" height="68" rx="14"/><circle class="well" cx="219" cy="149" r="20"/><use xlink:href="#i-send" transform="translate(205.8,135.8) scale(.55)"/><text x="309" y="155" class="main">Jev choice API</text></g>
+    <g class="ink"><rect class="node" x="299" y="0" width="270" height="68" rx="14"/><circle class="well" cx="330" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(316.8,20.8) scale(.55)"/><text x="455" y="40" class="main">GitHub issue snapshot</text></g>
+    <g class="amber"><rect class="node" x="172" y="230" width="232" height="76" rx="14"/><circle class="well" cx="203" cy="268" r="20"/><use xlink:href="#i-split" transform="translate(189.8,254.8) scale(.55)"/><text x="309" y="262.5" class="main">Confidence below</text><text x="309" y="285.5" class="main">threshold?</text></g>
+    <g class="violet"><rect class="node" x="48.5" y="390" width="283" height="76" rx="14"/><circle class="well" cx="79.5" cy="428" r="20"/><use xlink:href="#i-tune" transform="translate(66.3,414.8) scale(.55)"/><text x="211" y="422.5" class="main">TrueForge + configured</text><text x="211" y="445.5" class="main">Opus</text></g>
+    <g class="green"><rect class="node" x="0" y="571" width="228" height="68" rx="14"/><circle class="well" cx="31" cy="605" r="20"/><use xlink:href="#i-check" transform="translate(17.8,591.8) scale(.55)"/><text x="135" y="611" class="main">Daytona sandbox</text></g>
+    <g class="violet"><rect class="node" x="255.5" y="571" width="261" height="68" rx="14"/><circle class="well" cx="286.5" cy="605" r="20"/><use xlink:href="#i-shield" transform="translate(273.3,591.8) scale(.55)"/><text x="407" y="611" class="main">Validated final match</text></g>
+    <g class="violet"><rect class="node" x="234.5" y="686" width="303" height="68" rx="14"/><circle class="well" cx="265.5" cy="720" r="20"/><use xlink:href="#i-shield" transform="translate(252.3,706.8) scale(.55)"/><text x="407" y="726" class="main">Local approval checkpoint</text></g>
+    <g class="green"><rect class="node" x="236" y="801" width="300" height="76" rx="14"/><circle class="well" cx="267" cy="839" r="20"/><use xlink:href="#i-pen" transform="translate(253.8,825.8) scale(.55)"/><text x="407" y="833.5" class="main">Human reviews email and</text><text x="407" y="856.5" class="main">issue drafts</text></g>
+    <g class="green"><rect class="pill" x="254.66" y="333" width="49" height="30" rx="10"/><text x="279.16" y="353.6" class="badge">Yes</text></g>
+    <g class="violet"><rect class="pill" x="140" y="493" width="167" height="51" rx="10"/><text x="223.5" y="513.6" class="badge">optional execution</text><text x="223.5" y="534.6" class="badge">environment</text></g>
+    <g class="red"><rect class="pill" x="368.4" y="413" width="46" height="30" rx="10"/><text x="391.4" y="433.6" class="badge">No</text></g>
+  </g>
+</svg>
